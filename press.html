@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press & Events — Lip Magic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #FF4081;
+            --soft-pink: #FCE4EC;
+            --deep-rose: #C2185B;
+            --text-dark: #2A2A2A;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Header Navigation --- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--soft-pink);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 12px 0;
+        }
+
+        .site-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 44px;
+            width: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-pink);
+            font-weight: 700;
+        }
+
+        /* --- Press Page Header --- */
+        .press-hero {
+            text-align: center;
+            padding: 60px 20px 40px 20px;
+            background-color: #FFF9FA;
+        }
+
+        .press-hero h1 {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            color: var(--deep-rose);
+            margin-bottom: 12px;
+        }
+
+        .press-hero p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Events Section --- */
+        .events-container {
+            padding: 50px 0;
+        }
+
+        .section-label {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--deep-rose);
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--soft-pink);
+            padding-bottom: 8px;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 64, 129, 0.15);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            padding: 32px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .event-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: var(--soft-pink);
+            color: var(--deep-rose);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .event-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.7rem;
+            color: var(--text-dark);
+        }
+
+        .event-meta {
+            color: var(--primary-pink);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .event-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- Video Showcase Layout --- */
+        .event-recap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .video-wrapper {
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            border: 2px solid var(--soft-pink);
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .quote-box {
+            background-color: #FFF9FA;
+            border-left: 4px solid var(--primary-pink);
+            padding: 16px 20px;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            color: var(--deep-rose);
+            margin-top: 10px;
+        }
+
+        /* --- Inquiries Box --- */
+        .inquiry-box {
+            background: linear-gradient(135deg, var(--soft-pink), #FFF0F5);
+            padding: 40px 24px;
+            text-align: center;
+            border-radius: 16px;
+            margin: 50px 0 30px 0;
+            border: 1px solid rgba(255, 64, 129, 0.2);
+        }
+
+        .inquiry-box h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--deep-rose);
+            margin-bottom: 8px;
+        }
+
+        .inquiry-box p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-pink);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(255, 64, 129, 0.35);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--soft-pink);
+            padding: 40px 20px 24px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            max-height: 60px;
+            margin: 0 auto 12px auto;
+        }
+
+        .footer-links a {
+            margin: 0 10px;
+            color: var(--deep-rose);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .event-recap-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-wrapper {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <img src="LipMagicLogo2.png" alt="Lip Magic Logo">
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html#benefits">Why Lip Magic</a></li>
+                    <li><a href="index.html#ingredients">Ingredients</a></li>
+                    <li><a href="index.html#shop">Shop</a></li>
+                    <li><a href="press.html" class="active">Press</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="press-hero">
+        <div class="container">
+            <h1>Press & Appearances</h1>
+            <p>Highlights from brand activations, gift box showcases, and upcoming founder mixers.</p>
+        </div>
+    </section>
+
+    <!-- Events Content -->
+    <main class="container events-container">
+
+        <!-- Past Event Feature with Video -->
+        <section>
+            <h2 class="section-label">Event Highlights</h2>
+            
+            <div class="event-card">
+                <span class="event-badge">Event Showcase</span>
+                <h3>Beyond the Scrubs: Networking Brunch for Professionals & Entrepreneurs</h3>
+                <div class="event-meta">📍 Global Luxury Hall &bull; Hillside, NJ</div>
+                
+                <div class="event-recap-grid">
+                    <div>
+                        <p>Lip Magic attended the <strong>Beyond the Scrubs</strong> networking brunch hosted by Nurse Valley, introducing the brand's luxury plumping gloss and hydration masks to professionals, business leaders, and beauty enthusiasts.</p>
+                        
+                        <div class="quote-box">
+                            "This is cute! Speak Volume... and it's slim enough to fit right in your purse!"
+                        </div>
+
+                        <p style="margin-top: 14px;">Attendees received custom Lip Magic gift boxes featuring the signature plumping gloss, collagen lip masks, and keepsake mirrors.</p>
+                    </div>
+
+                    <!-- Direct Video Player -->
+                    <div class="video-wrapper">
+                        <video controls playsinline preload="metadata">
+                            <source src="beyond-the-scrubs-recap.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Event -->
+        <section style="margin-top: 40px;">
+            <h2 class="section-label">Upcoming Appearances</h2>
+            <div class="event-card">
+                <span class="event-badge">Upcoming Feature</span>
+                <h3>Beauty & Brand Founders Mixer</h3>
+                <div class="event-meta">📅 November 2026 &bull; Location TBA</div>
+                <p>Catch Lip Magic in person this November for product demos, founder networking, and live sample testing.</p>
+            </div>
+        </section>
+
+        <!-- Press Inquiries Box -->
+        <section class="inquiry-box">
+            <h3>Press & Gifting Inquiries</h3>
+            <p>Interested in featuring Lip Magic at your upcoming networking event, mixer, or VIP gift suite?</p>
+            <a href="https://www.instagram.com/lipmagic__/" target="_blank" rel="noopener noreferrer" class="btn-primary">Connect via Instagram DM</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <img src="LipMagicLogo2.png" alt="Lip Magic Logo" class="footer-logo">
+            <div class="footer-links">
+                <a href="https://www.instagram.com/lipmagic__/" target="_blank" rel="noopener noreferrer">Instagram (@lipmagic__)</a>
+            </div>
+            <p class="copyright">&copy; 2026 Lip Magic. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
