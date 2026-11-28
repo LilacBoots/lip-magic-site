@@ -288,7 +288,66 @@
             .nav-links {
                 gap: 14px;
             }
-        }
+        }/* --- Product Lookbook Gallery --- */
+.gallery-section {
+    padding: 70px 0;
+    background-color: #FFF9FA;
+    text-align: center;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.gallery-card {
+    background-color: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 64, 129, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.03);
+}
+
+.gallery-caption {
+    padding: 18px 20px;
+    text-align: left;
+}
+
+.gallery-caption h4 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--deep-rose);
+    margin-bottom: 4px;
+}
+
+.gallery-caption p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    .gallery-card img {
+        height: 300px;
+    }
+}
     </style>
 </head>
 <body>
@@ -305,6 +364,7 @@
                     <li><a href="#ingredients">Ingredients</a></li>
                     <li><a href="#shop">Shop</a></li>
                     <li><a href="press.html">Press</a></li>
+                    <li><a href="#gallery">Collection</a></li>
                 </ul>
             </nav>
         </div>
@@ -372,7 +432,47 @@
                 </div>
             </div>
         </section>
+<!-- Product Photoshoot Gallery -->
+<section id="gallery" class="gallery-section">
+    <div class="container">
+        <h2 class="section-title">The Lip Magic Collection</h2>
+        <p class="section-subtitle">Luxury packaging, rich hydration, and high-impact shine designed to turn heads.</p>
 
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="Shoot4.jpg" alt="Lip Magic Signature Shade Collection glosses and display box">
+                <div class="gallery-caption">
+                    <h4>Signature Shade Collection</h4>
+                    <p>Full-pigment, high-shine plumping glosses—including the featured "Winter" shade—paired with our signature display box.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="Shoot3.jpg" alt="Lip Magic keepsake gift box with raised glossy pink logo">
+                <div class="gallery-caption">
+                    <h4>Luxury Keepsake Packaging</h4>
+                    <p>Soft blush presentation box finished with our raised, high-gloss 3D drip emblem.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="Shoot1.jpg" alt="Lip Magic VIP pink ribbon gift bag">
+                <div class="gallery-caption">
+                    <h4>VIP Gift Bag Experience</h4>
+                    <p>Finished with a satin pink ribbon—ready for gifting, events, and everyday glam.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="Shoot2.jpg" alt="Editorial lifestyle shot holding Lip Magic box">
+                <div class="gallery-caption">
+                    <h4>Bold. Playful. Unapologetic.</h4>
+                    <p>Statement beauty crafted to fit right into your daily routine and aesthetic.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
         <!-- Shop / Order Call to Action -->
         <div class="container" id="shop">
             <section class="order-banner">
